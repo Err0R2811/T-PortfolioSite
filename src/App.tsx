@@ -90,9 +90,9 @@ const PortfolioShell: React.FC = () => {
           target="_blank"
           rel="noreferrer"
           aria-label="Site tribute: Amit"
-          className="font-mono text-[9px] tracking-[0.2em] lowercase text-muted-foreground/15 hover:text-primary/80 transition-colors duration-500"
+          className="font-mono text-[9px] tracking-[0.2em] text-muted-foreground/15 transition-all duration-300 hover:text-[#f3e8ff] hover:[text-shadow:0_0_6px_#c084fc,0_0_14px_#a855f7,0_0_26px_#9333ea,0_0_40px_#7e22ce]"
         >
-          amit
+          Amit
         </a>
       </div>
 
