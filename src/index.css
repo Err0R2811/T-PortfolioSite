@@ -468,7 +468,7 @@ p {
   left: 0;
   object-fit: cover;
   object-position: center 18%;
-  border-radius: calc(1.125rem - 6px);
+  border-radius: 9999px;
   will-change: transform;
   transform: translateZ(0);
   filter: none;

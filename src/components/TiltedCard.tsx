@@ -69,7 +69,7 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
       onMouseLeave={handleMouseLeave}
     >
       <motion.div
-        className="tilted-card-inner w-full h-full rounded-[calc(1.125rem-6px)] transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="tilted-card-inner w-full h-full rounded-full transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{
           rotateX,
           rotateY,
