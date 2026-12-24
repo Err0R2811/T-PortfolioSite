@@ -2,13 +2,16 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 interface LightThreeBackgroundProps {
+  theme?: 'dark' | 'light';
   reducedMotion?: boolean;
 }
 
 export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
+  theme = 'light',
   reducedMotion = false,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const isLight = theme === 'light';
 
   useEffect(() => {
     const container = containerRef.current;
@@ -39,7 +42,7 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xf5f8fc, 9, 26);
+    scene.fog = new THREE.Fog(isLight ? 0xf5f8fc : 0x06050b, 9, 26);
 
     const camera = new THREE.PerspectiveCamera(48, initW / initH, 0.1, 60);
     camera.position.set(0, 1.6, 11.5);
@@ -51,10 +54,10 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     const waveBase = new Float32Array(wavePos.array);
 
     const waveMat = new THREE.MeshBasicMaterial({
-      color: 0x2563eb,
+      color: isLight ? 0x2563eb : 0xa855f7,
       wireframe: true,
       transparent: true,
-      opacity: 0.055,
+      opacity: isLight ? 0.055 : 0.13,
       depthWrite: false,
     });
     const waveMesh = new THREE.Mesh(waveGeo, waveMat);
@@ -62,19 +65,19 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     waveMesh.position.set(0, -2.2, -2);
     scene.add(waveMesh);
 
-    // Layer 2: Soft cyan secondary wave dots riding over the contour
+    // Layer 2: Soft secondary wave dots riding over the contour
     const dotGeo = new THREE.PlaneGeometry(32, 20, 46, 30);
     const dotPos = dotGeo.attributes.position as THREE.BufferAttribute;
     const dotBase = new Float32Array(dotPos.array);
     const dotColors = new Float32Array(dotPos.count * 3);
-    const colBlue = new THREE.Color(0x2563eb);
-    const colCyan = new THREE.Color(0x06b6d4);
+    const colA = new THREE.Color(isLight ? 0x2563eb : 0xc084fc);
+    const colB = new THREE.Color(isLight ? 0x06b6d4 : 0x7dd3fc);
     const colMix = new THREE.Color();
 
     for (let i = 0; i < dotPos.count; i++) {
       const x = dotPos.getX(i);
       const t = (x + 16) / 32;
-      colMix.copy(colBlue).lerp(colCyan, t);
+      colMix.copy(colA).lerp(colB, t);
       dotColors[i * 3] = colMix.r;
       dotColors[i * 3 + 1] = colMix.g;
       dotColors[i * 3 + 2] = colMix.b;
@@ -85,7 +88,7 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
       size: 0.09,
       vertexColors: true,
       transparent: true,
-      opacity: 0.22,
+      opacity: isLight ? 0.22 : 0.36,
       depthWrite: false,
     });
     const dotPoints = new THREE.Points(dotGeo, dotMat);
@@ -113,10 +116,10 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     const nodeAttr = new THREE.BufferAttribute(nodePositions, 3);
     nodeGeo.setAttribute('position', nodeAttr);
     const nodeMat = new THREE.PointsMaterial({
-      color: 0x1d4ed8,
+      color: isLight ? 0x1d4ed8 : 0xe9d5ff,
       size: 0.13,
       transparent: true,
-      opacity: 0.24,
+      opacity: isLight ? 0.24 : 0.42,
       depthWrite: false,
     });
     const nodePoints = new THREE.Points(nodeGeo, nodeMat);
@@ -132,9 +135,9 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     lineGeo.setDrawRange(0, 0);
 
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0x2563eb,
+      color: isLight ? 0x2563eb : 0xa855f7,
       transparent: true,
-      opacity: 0.075,
+      opacity: isLight ? 0.075 : 0.14,
       depthWrite: false,
     });
     const lines = new THREE.LineSegments(lineGeo, lineMat);
@@ -143,9 +146,9 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     // Layer 4: Subtle floating geometric prism rings
     const ringGeo = new THREE.TorusGeometry(2.8, 0.018, 12, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x0284c7,
+      color: isLight ? 0x0284c7 : 0xa855f7,
       transparent: true,
-      opacity: 0.1,
+      opacity: isLight ? 0.1 : 0.18,
       depthWrite: false,
     });
     const ringA = new THREE.Mesh(ringGeo, ringMat);
@@ -155,9 +158,9 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
 
     const ringBGeo = new THREE.TorusGeometry(1.75, 0.016, 12, 72);
     const ringBMat = new THREE.MeshBasicMaterial({
-      color: 0x2563eb,
+      color: isLight ? 0x2563eb : 0xf472b6,
       transparent: true,
-      opacity: 0.085,
+      opacity: isLight ? 0.085 : 0.14,
       depthWrite: false,
     });
     const ringB = new THREE.Mesh(ringBGeo, ringBMat);
@@ -286,7 +289,7 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, isLight]);
 
   return (
     <div
@@ -294,14 +297,22 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
       className="w-full h-full relative"
       aria-hidden="true"
     >
-      {/* Soft top-left & bottom-right atmospheric porcelain glow */}
+      {/* Soft top-right & bottom-left atmospheric corner glow */}
       <div
         className="pointer-events-none absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full blur-[110px]"
-        style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.16), transparent 68%)' }}
+        style={{
+          background: isLight
+            ? 'radial-gradient(circle, rgba(59,130,246,0.14), transparent 68%)'
+            : 'radial-gradient(circle, rgba(168,85,247,0.18), transparent 68%)',
+        }}
       />
       <div
         className="pointer-events-none absolute bottom-0 -left-24 w-[460px] h-[460px] rounded-full blur-[100px]"
-        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.14), transparent 68%)' }}
+        style={{
+          background: isLight
+            ? 'radial-gradient(circle, rgba(6,182,212,0.12), transparent 68%)'
+            : 'radial-gradient(circle, rgba(244,114,182,0.14), transparent 68%)',
+        }}
       />
     </div>
   );
