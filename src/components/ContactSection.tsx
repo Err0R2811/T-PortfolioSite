@@ -1,12 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { usePreferences } from '../context/PreferencesContext';
 import { CONTACT_LINKS, PROFILE } from '../data/portfolio';
 import { BorderGlowCard } from './BorderGlowCard';
 import { IndiaMap } from './IndiaMap';
 import { Reveal } from './Reveal';
 
-export const ContactSection: React.FC = () => (
+export const ContactSection: React.FC = () => {
+  const { theme } = usePreferences();
+  const isLight = theme === 'light';
+  const glowColors = isLight
+    ? ['#7c3aed', '#db2777', '#0284c7']
+    : ['#c084fc', '#f472b6', '#38bdf8'];
+
+  return (
   <section
     id="contact"
     aria-labelledby="contact-heading"
@@ -57,11 +65,11 @@ export const ContactSection: React.FC = () => (
     <Reveal delay={0.3}>
       <BorderGlowCard
         edgeSensitivity={30}
-        backgroundColor="hsl(var(--background))"
+        backgroundColor={isLight ? 'hsl(var(--card))' : 'hsl(var(--background))'}
         borderRadius={12}
         glowRadius={30}
         coneSpread={25}
-        colors={['#c084fc', '#f472b6', '#38bdf8']}
+        colors={glowColors}
         className="mt-24"
       >
         <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center p-6 md:p-10">
@@ -88,11 +96,11 @@ export const ContactSection: React.FC = () => (
     <Reveal delay={0.35}>
       <BorderGlowCard
         edgeSensitivity={30}
-        backgroundColor="hsl(var(--background))"
+        backgroundColor={isLight ? 'hsl(var(--card))' : 'hsl(var(--background))'}
         borderRadius={12}
         glowRadius={30}
         coneSpread={25}
-        colors={['#c084fc', '#f472b6', '#38bdf8']}
+        colors={glowColors}
         className="mt-16"
       >
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-xl overflow-hidden">
@@ -103,7 +111,7 @@ export const ContactSection: React.FC = () => (
               target={link.href.startsWith('http') ? '_blank' : undefined}
               rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
               aria-label={`${link.label}: ${link.value}`}
-              className="bg-background p-6 hover:bg-muted/40 transition-colors group"
+              className="bg-card p-6 hover:bg-muted/60 transition-colors group"
             >
               <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
                 {link.label}
@@ -117,4 +125,5 @@ export const ContactSection: React.FC = () => (
       </BorderGlowCard>
     </Reveal>
   </section>
-);
+  );
+};

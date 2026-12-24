@@ -53,6 +53,14 @@
         "knowsAbout": ["Java", "Python", "SQL", "JavaScript", "TypeScript", "React", "Next.js", "Supabase", "MongoDB"]
       }
     </script>
+    <script>
+      try {
+        if (localStorage.getItem('pref-theme') === 'light') {
+          document.documentElement.classList.add('light');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

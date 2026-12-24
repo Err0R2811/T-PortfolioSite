@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
+import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE } from '../data/portfolio';
 import { AnimatedGradientText } from './AnimatedGradientText';
 import { ResumeButton } from './ResumeButton';
@@ -16,7 +17,11 @@ const AVAILABLE_ROLES = [
   'SOFTWARE ENGINEER',
 ];
 
-export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) => (
+export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) => {
+  const { theme } = usePreferences();
+  const isLight = theme === 'light';
+
+  return (
   <section
     id="hero"
     aria-labelledby="hero-heading"
@@ -46,9 +51,9 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
           order="left"
           align="left"
           tileStyle="board"
-          tileColor="#120d1f"
-          textColor="#e9d5ff"
-          glare={0.28}
+          tileColor={isLight ? '#f1eef9' : '#120d1f'}
+          textColor={isLight ? '#1e1535' : '#e9d5ff'}
+          glare={isLight ? 0.16 : 0.28}
           depth={0.65}
           tileRadius={5}
           gap={4}
@@ -68,7 +73,11 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
       className="max-w-5xl"
     >
       <AnimatedGradientText
-        colors={['#7dd3fc', '#c084fc', '#f472b6', '#7dd3fc']}
+        colors={
+          isLight
+            ? ['#0284c7', '#7c3aed', '#db2777', '#0284c7']
+            : ['#7dd3fc', '#c084fc', '#f472b6', '#7dd3fc']
+        }
         animationSpeed={5}
         className="font-display text-4xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.08]"
       >
@@ -154,4 +163,5 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
       {PROFILE.coords}
     </motion.div>
   </section>
-);
+  );
+};

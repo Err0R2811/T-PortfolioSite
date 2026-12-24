@@ -496,11 +496,16 @@ function setupCanvas2DFallback(
       }
     }
 
-    const c1 = parseHexRgb(s.color, [168, 85, 247]);
-    const c2 = s.secondaryColor ? parseHexRgb(s.secondaryColor, [109, 40, 217]) : [109, 40, 217];
+    const isLight = s.theme === 'light';
+    const c1 = parseHexRgb(s.color, isLight ? [124, 58, 237] : [168, 85, 247]);
+    const c2 = s.secondaryColor
+      ? parseHexRgb(s.secondaryColor, isLight ? [91, 33, 182] : [109, 40, 217])
+      : isLight
+        ? [91, 33, 182]
+        : [109, 40, 217];
 
     ctx.clearRect(0, 0, width, height);
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = isLight ? 'source-over' : 'lighter';
 
     for (let i = trail.length - 1; i >= 0; i--) {
       trail[i].age += dt;
@@ -518,13 +523,13 @@ function setupCanvas2DFallback(
       const r = Math.round(c2[0] + (c1[0] - c2[0]) * t);
       const g = Math.round(c2[1] + (c1[1] - c2[1]) * t);
       const bl = Math.round(c2[2] + (c1[2] - c2[2]) * t);
-      const alpha = Math.pow(t, 1.5) * Math.min(1, s.intensity * 0.52);
+      const alpha = Math.pow(t, 1.5) * Math.min(1, s.intensity * (isLight ? 0.22 : 0.52));
 
-      // Soft outer bloom
+      // Soft outer bloom / ink wash
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
-      ctx.strokeStyle = `rgba(${r},${g},${bl},${alpha * 0.28 * s.glow})`;
+      ctx.strokeStyle = `rgba(${r},${g},${bl},${alpha * (isLight ? 0.2 : 0.28) * s.glow})`;
       ctx.lineWidth = (b.width * 7 + 16) * (0.4 + 0.6 * t);
       ctx.lineCap = 'round';
       ctx.stroke();
@@ -533,18 +538,18 @@ function setupCanvas2DFallback(
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
-      ctx.strokeStyle = `rgba(${r},${g},${bl},${alpha * 0.8})`;
+      ctx.strokeStyle = `rgba(${r},${g},${bl},${alpha * (isLight ? 0.65 : 0.8)})`;
       ctx.lineWidth = (b.width * 2.1 + 3) * (0.35 + 0.65 * t);
       ctx.lineCap = 'round';
       ctx.stroke();
 
-      // White-lavender hotspot near cursor
+      // Hotspot near cursor
       if (t > 0.55 && s.hotspot > 0) {
-        const hot = ((t - 0.55) / 0.45) * 0.65 * s.hotspot;
+        const hot = ((t - 0.55) / 0.45) * (isLight ? 0.35 : 0.65) * s.hotspot;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = `rgba(245,232,255,${hot})`;
+        ctx.strokeStyle = isLight ? `rgba(124,58,237,${hot})` : `rgba(245,232,255,${hot})`;
         ctx.lineWidth = Math.max(1.2, b.width * t);
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -554,8 +559,8 @@ function setupCanvas2DFallback(
     // Soft ambient cursor orb
     if (ready && s.enabled) {
       const orb = ctx.createRadialGradient(emitter.x, emitter.y, 0, emitter.x, emitter.y, 58 * Math.max(0.7, s.glow));
-      orb.addColorStop(0, `rgba(${c1[0]},${c1[1]},${c1[2]},0.36)`);
-      orb.addColorStop(0.45, `rgba(${c2[0]},${c2[1]},${c2[2]},0.14)`);
+      orb.addColorStop(0, `rgba(${c1[0]},${c1[1]},${c1[2]},${isLight ? 0.16 : 0.36})`);
+      orb.addColorStop(0.45, `rgba(${c2[0]},${c2[1]},${c2[2]},${isLight ? 0.06 : 0.14})`);
       orb.addColorStop(1, `rgba(${c2[0]},${c2[1]},${c2[2]},0)`);
       ctx.fillStyle = orb;
       ctx.beginPath();
@@ -578,8 +583,8 @@ function setupCanvas2DFallback(
       const t = 1 - p.age / p.life;
       const rad = p.size * (0.45 + 0.55 * (1 - t));
       const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
-      grad.addColorStop(0, `rgba(245,232,255,${t * 0.72})`);
-      grad.addColorStop(0.35, `rgba(${c1[0]},${c1[1]},${c1[2]},${t * 0.5})`);
+      grad.addColorStop(0, isLight ? `rgba(109,40,217,${t * 0.45})` : `rgba(245,232,255,${t * 0.72})`);
+      grad.addColorStop(0.35, `rgba(${c1[0]},${c1[1]},${c1[2]},${t * (isLight ? 0.25 : 0.5)})`);
       grad.addColorStop(1, `rgba(${c2[0]},${c2[1]},${c2[2]},0)`);
       ctx.fillStyle = grad;
       ctx.beginPath();

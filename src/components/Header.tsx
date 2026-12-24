@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE } from '../data/portfolio';
 import { GooeyNav, NavItem } from './GooeyNav';
 import { Monogram } from './Monogram';
@@ -14,6 +15,7 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export const Header: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) => {
+  const { theme, toggleTheme } = usePreferences();
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const navRef = useRef<HTMLElement>(null);
@@ -86,7 +88,15 @@ export const Header: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume })
           <GooeyNav items={NAV_ITEMS} initialActiveIndex={0} activeIndexOverride={activeIdx} />
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-4">
+          <button
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="w-8 h-8 rounded-full border border-border bg-card/60 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+          </button>
           <ResumeButton variant="ghost" onOpen={onOpenResume} />
         </div>
 
@@ -124,16 +134,29 @@ export const Header: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume })
                   </a>
                 </li>
               ))}
-              <li className="pt-2 border-t border-border">
-                <div className="px-3 py-2">
-                  <ResumeButton
-                    variant="ghost"
-                    onOpen={() => {
-                      setOpen(false);
-                      onOpenResume();
-                    }}
-                  />
-                </div>
+              <li className="pt-2 border-t border-border flex items-center justify-between px-3 py-2">
+                <ResumeButton
+                  variant="ghost"
+                  onOpen={() => {
+                    setOpen(false);
+                    onOpenResume();
+                  }}
+                />
+                <button
+                  onClick={toggleTheme}
+                  aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                  className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors px-2.5 py-1.5 rounded-full border border-border"
+                >
+                  {theme === 'dark' ? (
+                    <>
+                      <Sun className="w-3.5 h-3.5" /> Light
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="w-3.5 h-3.5" /> Dark
+                    </>
+                  )}
+                </button>
               </li>
             </ul>
           </motion.div>

@@ -28,7 +28,7 @@ const Toggle: React.FC<{
 );
 
 export const ComfortSettings: React.FC = () => {
-  const { reducedMotion, particles, setReducedMotion, setParticles } = usePreferences();
+  const { reducedMotion, particles, theme, setReducedMotion, setParticles, toggleTheme } = usePreferences();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -65,6 +65,21 @@ export const ComfortSettings: React.FC = () => {
               Comfort settings
             </div>
             <div className="space-y-4">
+              <div className="flex items-start justify-between gap-4">
+                <label htmlFor="pref-theme" className="cursor-pointer">
+                  <div className="text-sm font-medium">Light mode</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    Switch between obsidian dark and porcelain light.
+                  </div>
+                </label>
+                <Toggle
+                  id="pref-theme"
+                  checked={theme === 'light'}
+                  onChange={() => toggleTheme()}
+                  label="Light mode"
+                />
+              </div>
+              <div className="h-px bg-border" />
               <div className="flex items-start justify-between gap-4">
                 <label htmlFor="pref-motion" className="cursor-pointer">
                   <div className="text-sm font-medium">Reduce motion</div>

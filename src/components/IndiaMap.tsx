@@ -4,7 +4,8 @@ import { usePreferences } from '../context/PreferencesContext';
 import { bharuchCoords, indiaStates } from '../data/indiaMapData';
 
 export const IndiaMap: React.FC = () => {
-  const { reducedMotion } = usePreferences();
+  const { reducedMotion, theme } = usePreferences();
+  const isLight = theme === 'light';
   const [mounted, setMounted] = useState(false);
   const pulse = !reducedMotion && mounted;
 
@@ -35,8 +36,8 @@ export const IndiaMap: React.FC = () => {
         aria-label="Map of India with Gujarat state highlighted, marking Bharuch"
       >
         <g
-          fill="hsl(var(--muted) / 0.55)"
-          stroke="hsl(var(--foreground) / 0.38)"
+          fill={isLight ? 'hsl(var(--muted) / 0.85)' : 'hsl(var(--muted) / 0.55)'}
+          stroke={isLight ? 'hsl(var(--foreground) / 0.32)' : 'hsl(var(--foreground) / 0.38)'}
           strokeWidth={1.6}
           strokeLinejoin="round"
         >
@@ -54,8 +55,8 @@ export const IndiaMap: React.FC = () => {
         {mounted && (
           <path
             d={gujarat.d}
-            fill="hsl(var(--primary) / 0.4)"
-            stroke="hsl(var(--primary-glow))"
+            fill={isLight ? 'hsl(var(--primary) / 0.25)' : 'hsl(var(--primary) / 0.4)'}
+            stroke={isLight ? 'hsl(var(--primary))' : 'hsl(var(--primary-glow))'}
             strokeWidth={2.6}
             strokeLinejoin="round"
             style={{

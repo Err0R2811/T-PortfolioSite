@@ -1,17 +1,25 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
+export type ThemeMode = 'dark' | 'light';
+
 interface PreferencesContextValue {
   reducedMotion: boolean;
   particles: boolean;
+  theme: ThemeMode;
   setReducedMotion: (v: boolean) => void;
   setParticles: (v: boolean) => void;
+  setTheme: (v: ThemeMode) => void;
+  toggleTheme: () => void;
 }
 
 const PreferencesContext = createContext<PreferencesContextValue>({
   reducedMotion: false,
   particles: true,
+  theme: 'dark',
   setReducedMotion: () => {},
   setParticles: () => {},
+  setTheme: () => {},
+  toggleTheme: () => {},
 });
 
 export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -34,6 +42,15 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
     }
   });
 
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      const stored = localStorage.getItem('pref-theme');
+      return stored === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
   useEffect(() => {
     try {
       localStorage.setItem('pref-reduced-motion', String(reducedMotion));
@@ -50,8 +67,35 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
     }
   }, [particles]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('light', theme === 'light');
+    root.style.colorScheme = theme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#f7f6fb' : '#7c3aed');
+    }
+    try {
+      localStorage.setItem('pref-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+
   return (
-    <PreferencesContext.Provider value={{ reducedMotion, particles, setReducedMotion, setParticles }}>
+    <PreferencesContext.Provider
+      value={{
+        reducedMotion,
+        particles,
+        theme,
+        setReducedMotion,
+        setParticles,
+        setTheme,
+        toggleTheme,
+      }}
+    >
       {children}
     </PreferencesContext.Provider>
   );
