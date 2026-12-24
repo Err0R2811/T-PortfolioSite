@@ -68,7 +68,7 @@
 }
 
 /* Boost small muted mono captions in light mode for crisp readability over 3D bg */
-.light [class*="text-muted-foreground/"]:not([aria-label="Site tribute: Amit"]) {
+.light [class*="text-muted-foreground/"]:not([aria-label="Site tribute: Amit"]):not([aria-label="Easter egg: Tindi"]) {
   color: hsl(220 22% 28% / 0.92);
 }
 

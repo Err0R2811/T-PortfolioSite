@@ -57,6 +57,17 @@ const PortfolioShell: React.FC = () => {
 
       <Header onOpenResume={() => setResumeOpen(true)} />
 
+      <span
+        aria-label="Easter egg: Tindi"
+        className={`fixed top-1.5 right-3 z-[60] select-none font-mono text-[9px] tracking-[0.2em] cursor-default transition-all duration-300 ${
+          isLight
+            ? 'text-muted-foreground/30 hover:text-[#1d4ed8] hover:[text-shadow:0_0_8px_rgba(37,99,235,0.7),0_0_18px_rgba(6,182,212,0.55)]'
+            : 'text-muted-foreground/15 hover:text-[#f3e8ff] hover:[text-shadow:0_0_6px_#c084fc,0_0_14px_#a855f7,0_0_26px_#9333ea,0_0_40px_#7e22ce]'
+        }`}
+      >
+        Tindi
+      </span>
+
       <main id="main" className="relative min-h-[100dvh] overflow-x-hidden">
         <Hero onOpenResume={() => setResumeOpen(true)} />
         <WorkSection />
