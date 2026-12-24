@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePreferences } from '../context/PreferencesContext';
 import { PROFILE } from '../data/portfolio';
-import { Monogram } from './Monogram';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -160,7 +159,11 @@ export const PageLoader: React.FC = () => {
                   style={{ transition: 'stroke-dashoffset 80ms linear' }}
                 />
               </svg>
-              <Monogram className="w-12 h-12 text-primary drop-shadow-[0_0_16px_rgba(168,85,247,0.55)]" />
+              <img
+                src="/images/profile.jpg"
+                alt={PROFILE.name}
+                className="relative z-10 w-[72px] h-[72px] rounded-full object-cover object-[center_18%] border border-primary/40 shadow-[0_0_24px_rgba(168,85,247,0.45)]"
+              />
             </div>
 
             <h1 className="text-xl md:text-2xl font-semibold tracking-tight text-gradient">

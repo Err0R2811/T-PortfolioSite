@@ -75,13 +75,24 @@ const PortfolioShell: React.FC = () => {
       </main>
 
       <footer
-        className="px-6 md:px-10 max-w-6xl mx-auto py-8 border-t border-border flex flex-col md:flex-row justify-between gap-4 font-mono text-[11px] text-muted-foreground"
+        className="px-6 md:px-10 max-w-6xl mx-auto py-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground"
         role="contentinfo"
       >
         <span>
           © {new Date().getFullYear()} {PROFILE.name}. Built with clarity.
         </span>
-        <span>Bharuch, Gujarat · IN</span>
+        <span className="flex items-center gap-3">
+          <span>Bharuch, Gujarat · IN</span>
+          <span className="text-border" aria-hidden="true">|</span>
+          <a
+            href="https://amitvirpara.runs-on.dev/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[10px] text-muted-foreground/55 hover:text-primary transition-colors tracking-wide"
+          >
+            Amit
+          </a>
+        </span>
       </footer>
 
       <ComfortSettings />
