@@ -63,10 +63,12 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
   return (
     <figure
       ref={ref}
-      className={`tilted-card-figure ${hovered ? 'z-20' : 'z-10'} ${className}`}
+      className={`tilted-card-figure select-none ${hovered ? 'z-20' : 'z-10'} ${className}`}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
     >
       <motion.div
         className="tilted-card-inner w-full h-full rounded-full transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -83,7 +85,16 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
         <motion.img
           src={imageSrc}
           alt={altText}
-          className="tilted-card-img w-full h-full border border-border/80"
+          draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
+          className="tilted-card-img protected-media w-full h-full border border-border/80"
+        />
+        <span
+          className="absolute inset-0 rounded-full z-10 select-none"
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
+          aria-hidden="true"
         />
       </motion.div>
     </figure>

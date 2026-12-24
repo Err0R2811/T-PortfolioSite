@@ -161,15 +161,25 @@ export const PageLoader: React.FC = () => {
                   style={{ transition: 'stroke-dashoffset 80ms linear' }}
                 />
               </svg>
-              <img
-                src="/images/profile.jpg"
-                alt={PROFILE.name}
-                className={`relative z-10 w-[72px] h-[72px] rounded-full object-cover object-[center_18%] border border-primary/40 ${
-                  isLight
-                    ? 'shadow-[0_0_24px_rgba(37,99,235,0.4)]'
-                    : 'shadow-[0_0_24px_rgba(168,85,247,0.45)]'
-                }`}
-              />
+              <div
+                className="relative z-10 w-[72px] h-[72px] rounded-full select-none"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+              >
+                <img
+                  src="/images/profile.jpg"
+                  alt={PROFILE.name}
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
+                  className={`protected-media w-full h-full rounded-full object-cover object-[center_18%] border border-primary/40 ${
+                    isLight
+                      ? 'shadow-[0_0_24px_rgba(37,99,235,0.4)]'
+                      : 'shadow-[0_0_24px_rgba(168,85,247,0.45)]'
+                  }`}
+                />
+                <span className="absolute inset-0 rounded-full" aria-hidden="true" />
+              </div>
             </div>
 
             <h1 className="text-xl md:text-2xl font-semibold tracking-tight text-gradient">

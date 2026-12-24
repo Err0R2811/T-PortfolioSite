@@ -479,6 +479,15 @@ p {
   filter: contrast(1.03) brightness(1.03);
 }
 
+/* Deter casual right-click save, drag, select, and mobile long-press save */
+.protected-media {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+
 .tilted-card-overlay {
   position: absolute;
   top: 0;
