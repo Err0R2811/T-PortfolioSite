@@ -6,6 +6,7 @@ import { ContactSection } from './components/ContactSection';
 import { GlowCursor } from './components/GlowCursor';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { LightThreeBackground } from './components/LightThreeBackground';
 import { PageLoader } from './components/PageLoader';
 import { Particles } from './components/Particles';
 import { ResumeModal } from './components/ResumeModal';
@@ -34,19 +35,21 @@ const PortfolioShell: React.FC = () => {
           className="fixed inset-0 -z-10 pointer-events-none"
           aria-hidden="true"
         >
-          <Particles
-            particleColors={
-              isLight ? ['#2563eb', '#0284c7', '#06b6d4'] : ['#7dd3fc', '#c084fc', '#f472b6']
-            }
-            particleCount={200}
-            particleSpread={10}
-            speed={0.1}
-            particleBaseSize={isLight ? 90 : 100}
-            moveParticlesOnHover={false}
-            alphaParticles={isLight}
-            disableRotation={false}
-            pixelRatio={Math.min(window.devicePixelRatio || 1, 2)}
-          />
+          {isLight ? (
+            <LightThreeBackground reducedMotion={reducedMotion} />
+          ) : (
+            <Particles
+              particleColors={['#7dd3fc', '#c084fc', '#f472b6']}
+              particleCount={200}
+              particleSpread={10}
+              speed={0.1}
+              particleBaseSize={100}
+              moveParticlesOnHover={false}
+              alphaParticles={false}
+              disableRotation={false}
+              pixelRatio={Math.min(window.devicePixelRatio || 1, 2)}
+            />
+          )}
         </div>
       )}
 
