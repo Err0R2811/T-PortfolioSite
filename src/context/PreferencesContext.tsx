@@ -73,7 +73,7 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
     root.style.colorScheme = theme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#fbf6f6' : '#7c3aed');
+      metaTheme.setAttribute('content', theme === 'light' ? '#f5f8fc' : '#7c3aed');
     }
     try {
       localStorage.setItem('pref-theme', theme);

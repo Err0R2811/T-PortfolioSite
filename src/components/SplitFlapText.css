@@ -328,19 +328,19 @@
   }
 }
 
-/* Light mode tile overrides (crimson red) */
+/* Light mode tile overrides (cobalt blue) */
 .light .split-flap-text__tile {
   background:
-    radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.12), transparent 48%),
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.12), transparent 48%),
     linear-gradient(
       180deg,
       #ffffff,
-      color-mix(in srgb, var(--split-flap-tile-color, #f8eff0) 88%, #ebd2d6)
+      color-mix(in srgb, var(--split-flap-tile-color, #eef3fb) 88%, #cfddf4)
     );
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 -0.04em 0.08em rgba(90, 20, 30, 0.08) inset,
-    0 4px 12px -4px rgba(120, 20, 35, 0.16);
+    0 -0.04em 0.08em rgba(16, 36, 78, 0.08) inset,
+    0 4px 12px -4px rgba(24, 58, 130, 0.16);
 }
 
 .light .split-flap-text__tile::before {
@@ -348,17 +348,17 @@
     90deg,
     transparent,
     rgba(255, 255, 255, 0.6) 18%,
-    rgba(90, 20, 30, 0.22) 50%,
+    rgba(16, 36, 78, 0.22) 50%,
     rgba(255, 255, 255, 0.5) 82%,
     transparent
   );
   box-shadow:
     0 -1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 0 rgba(90, 20, 30, 0.08);
+    0 1px 0 rgba(16, 36, 78, 0.08);
 }
 
 .light .split-flap-text__tile::after {
-  border: 1px solid rgba(225, 29, 72, 0.22);
+  border: 1px solid rgba(37, 99, 235, 0.22);
   box-shadow: none;
 }
 
@@ -366,17 +366,17 @@
 .light .split-flap-text__flap {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.85), transparent 40%),
-    var(--split-flap-tile-color, #f8eff0);
+    var(--split-flap-tile-color, #eef3fb);
 }
 
 .light .split-flap-text__half--bottom,
 .light .split-flap-text__flap--back {
   background:
     linear-gradient(0deg, rgba(255, 255, 255, 0.45), transparent 40%),
-    color-mix(in srgb, var(--split-flap-tile-color, #f8eff0) 93%, #54141f);
+    color-mix(in srgb, var(--split-flap-tile-color, #eef3fb) 93%, #173066);
 }
 
 .light .split-flap-text__char {
-  color: var(--split-flap-text-color, #2a1216);
+  color: var(--split-flap-text-color, #10203a);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
