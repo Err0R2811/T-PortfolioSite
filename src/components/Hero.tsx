@@ -101,8 +101,8 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
           <TiltedCard
             imageSrc="/images/profile.jpg"
             altText="Pratvi Patel, Web & Full-Stack Developer based in Bharuch, India"
-            scaleOnHover={1.09}
-            rotateAmplitude={12}
+            scaleOnHover={1.22}
+            rotateAmplitude={14}
             className="w-48 h-48 md:w-60 md:h-60"
           />
         </motion.div>

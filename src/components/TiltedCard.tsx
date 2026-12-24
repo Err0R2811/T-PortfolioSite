@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { usePreferences } from '../context/PreferencesContext';
 
 const springConfig = { damping: 30, stiffness: 100, mass: 2 };
 
@@ -20,7 +19,6 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
   className = '',
 }) => {
   const ref = useRef<HTMLElement>(null);
-  const { reducedMotion } = usePreferences();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotateX = useSpring(0, springConfig);
@@ -33,7 +31,7 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
   const [hovered, setHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (reducedMotion || !ref.current) return;
+    if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const offsetX = e.clientX - rect.left - rect.width / 2;
     const offsetY = e.clientY - rect.top - rect.height / 2;
@@ -47,9 +45,8 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
 
   const handleMouseEnter = () => {
     setHovered(true);
-    if (reducedMotion) return;
     scale.set(scaleOnHover);
-    liftY.set(-14);
+    liftY.set(-32);
     opacity.set(1);
   };
 
@@ -79,7 +76,7 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
           scale,
           y: liftY,
           boxShadow: hovered
-            ? '0 28px 60px -12px rgba(0, 0, 0, 0.55), 0 0 36px -6px hsl(var(--primary) / 0.38)'
+            ? '0 40px 84px -14px rgba(0, 0, 0, 0.65), 0 0 48px -4px hsl(var(--primary) / 0.45)'
             : '0 6px 18px -8px rgba(0, 0, 0, 0.25)',
         }}
       >
