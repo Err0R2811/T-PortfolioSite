@@ -75,25 +75,26 @@ const PortfolioShell: React.FC = () => {
       </main>
 
       <footer
-        className="px-6 md:px-10 max-w-6xl mx-auto py-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground"
+        className="relative px-6 md:px-10 max-w-6xl mx-auto py-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground"
         role="contentinfo"
       >
         <span>
           © {new Date().getFullYear()} {PROFILE.name}. Built with clarity.
         </span>
-        <span className="flex items-center gap-3">
-          <span>Bharuch, Gujarat · IN</span>
-          <span className="text-border" aria-hidden="true">|</span>
-          <a
-            href="https://amitvirpara.runs-on.dev/"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[10px] text-muted-foreground/55 hover:text-primary transition-colors tracking-wide"
-          >
-            Amit
-          </a>
-        </span>
+        <span>Bharuch, Gujarat · IN</span>
       </footer>
+
+      <div className="w-full px-3 pb-2 flex justify-start select-none">
+        <a
+          href="https://amitvirpara.runs-on.dev/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Site tribute: Amit"
+          className="font-mono text-[9px] tracking-[0.2em] lowercase text-muted-foreground/15 hover:text-primary/80 transition-colors duration-500"
+        >
+          amit
+        </a>
+      </div>
 
       <ComfortSettings />
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
