@@ -75,7 +75,7 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
       <AnimatedGradientText
         colors={
           isLight
-            ? ['#1e3a8a', '#2563eb', '#06b6d4', '#1e3a8a']
+            ? ['#0f2d73', '#0b4fd6', '#0369a1', '#0f2d73']
             : ['#7dd3fc', '#c084fc', '#f472b6', '#7dd3fc']
         }
         animationSpeed={5}

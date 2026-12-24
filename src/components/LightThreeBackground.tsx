@@ -54,7 +54,7 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
       color: 0x2563eb,
       wireframe: true,
       transparent: true,
-      opacity: 0.085,
+      opacity: 0.055,
       depthWrite: false,
     });
     const waveMesh = new THREE.Mesh(waveGeo, waveMat);
@@ -82,10 +82,10 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     dotGeo.setAttribute('color', new THREE.BufferAttribute(dotColors, 3));
 
     const dotMat = new THREE.PointsMaterial({
-      size: 0.095,
+      size: 0.09,
       vertexColors: true,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.22,
       depthWrite: false,
     });
     const dotPoints = new THREE.Points(dotGeo, dotMat);
@@ -114,9 +114,9 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     nodeGeo.setAttribute('position', nodeAttr);
     const nodeMat = new THREE.PointsMaterial({
       color: 0x1d4ed8,
-      size: 0.14,
+      size: 0.13,
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.24,
       depthWrite: false,
     });
     const nodePoints = new THREE.Points(nodeGeo, nodeMat);
@@ -134,7 +134,7 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     const lineMat = new THREE.LineBasicMaterial({
       color: 0x2563eb,
       transparent: true,
-      opacity: 0.11,
+      opacity: 0.075,
       depthWrite: false,
     });
     const lines = new THREE.LineSegments(lineGeo, lineMat);
@@ -145,7 +145,7 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0x0284c7,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.1,
       depthWrite: false,
     });
     const ringA = new THREE.Mesh(ringGeo, ringMat);
@@ -157,7 +157,7 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     const ringBMat = new THREE.MeshBasicMaterial({
       color: 0x2563eb,
       transparent: true,
-      opacity: 0.13,
+      opacity: 0.085,
       depthWrite: false,
     });
     const ringB = new THREE.Mesh(ringBGeo, ringBMat);
