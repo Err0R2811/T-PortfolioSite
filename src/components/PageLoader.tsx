@@ -12,7 +12,8 @@ const STATUS_MESSAGES = [
 ];
 
 export const PageLoader: React.FC = () => {
-  const { reducedMotion } = usePreferences();
+  const { reducedMotion, theme } = usePreferences();
+  const isLight = theme === 'light';
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
 
@@ -95,8 +96,9 @@ export const PageLoader: React.FC = () => {
           <div
             className="absolute w-[420px] h-[420px] rounded-full blur-[110px] opacity-30 pointer-events-none"
             style={{
-              background:
-                'radial-gradient(circle, hsl(var(--primary)) 0%, #6d28d9 45%, transparent 72%)',
+              background: isLight
+                ? 'radial-gradient(circle, hsl(var(--primary)) 0%, #991b1b 45%, transparent 72%)'
+                : 'radial-gradient(circle, hsl(var(--primary)) 0%, #6d28d9 45%, transparent 72%)',
             }}
           />
 
@@ -162,7 +164,11 @@ export const PageLoader: React.FC = () => {
               <img
                 src="/images/profile.jpg"
                 alt={PROFILE.name}
-                className="relative z-10 w-[72px] h-[72px] rounded-full object-cover object-[center_18%] border border-primary/40 shadow-[0_0_24px_rgba(168,85,247,0.45)]"
+                className={`relative z-10 w-[72px] h-[72px] rounded-full object-cover object-[center_18%] border border-primary/40 ${
+                  isLight
+                    ? 'shadow-[0_0_24px_rgba(225,29,72,0.4)]'
+                    : 'shadow-[0_0_24px_rgba(168,85,247,0.45)]'
+                }`}
               />
             </div>
 
@@ -180,8 +186,12 @@ export const PageLoader: React.FC = () => {
                   className="h-full rounded-full"
                   style={{
                     width: `${progress}%`,
-                    background: 'linear-gradient(90deg, #7dd3fc, #a855f7, #f472b6)',
-                    boxShadow: '0 0 12px rgba(168, 85, 247, 0.75)',
+                    background: isLight
+                      ? 'linear-gradient(90deg, #991b1b, #e11d48, #f97316)'
+                      : 'linear-gradient(90deg, #7dd3fc, #a855f7, #f472b6)',
+                    boxShadow: isLight
+                      ? '0 0 12px rgba(225, 29, 72, 0.55)'
+                      : '0 0 12px rgba(168, 85, 247, 0.75)',
                     transition: 'width 80ms linear',
                   }}
                 />

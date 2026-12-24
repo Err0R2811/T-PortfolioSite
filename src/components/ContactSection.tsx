@@ -11,7 +11,7 @@ export const ContactSection: React.FC = () => {
   const { theme } = usePreferences();
   const isLight = theme === 'light';
   const glowColors = isLight
-    ? ['#7c3aed', '#db2777', '#0284c7']
+    ? ['#dc2626', '#e11d48', '#f97316']
     : ['#c084fc', '#f472b6', '#38bdf8'];
 
   return (

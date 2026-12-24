@@ -36,7 +36,7 @@ const PortfolioShell: React.FC = () => {
         >
           <Particles
             particleColors={
-              isLight ? ['#7c3aed', '#0284c7', '#db2777'] : ['#7dd3fc', '#c084fc', '#f472b6']
+              isLight ? ['#dc2626', '#e11d48', '#f97316'] : ['#7dd3fc', '#c084fc', '#f472b6']
             }
             particleCount={200}
             particleSpread={10}
@@ -53,13 +53,13 @@ const PortfolioShell: React.FC = () => {
       <div className="film-grain" aria-hidden="true" />
       <div className="fixed inset-0 z-[45] pointer-events-none" aria-hidden="true">
         <GlowCursor
-          color={isLight ? '#7c3aed' : '#a855f7'}
-          secondaryColor={isLight ? '#4c1d95' : '#6d28d9'}
-          intensity={isLight ? 0.95 : 1.3}
+          color={isLight ? '#e11d48' : '#a855f7'}
+          secondaryColor={isLight ? '#991b1b' : '#6d28d9'}
+          intensity={isLight ? 1.1 : 1.3}
           trailWidth={3.5}
           linger={1.4}
-          glow={isLight ? 0.9 : 1.3}
-          hotspot={isLight ? 0.5 : 0.85}
+          glow={isLight ? 1.05 : 1.3}
+          hotspot={isLight ? 0.55 : 0.85}
           clickBurst
           theme={theme}
           blendMode="normal"
@@ -95,7 +95,7 @@ const PortfolioShell: React.FC = () => {
           aria-label="Site tribute: Amit"
           className={`font-mono text-[9px] tracking-[0.2em] transition-all duration-300 ${
             isLight
-              ? 'text-muted-foreground/30 hover:text-[#6d28d9] hover:[text-shadow:0_0_8px_rgba(124,58,237,0.65),0_0_18px_rgba(168,85,247,0.5)]'
+              ? 'text-muted-foreground/30 hover:text-[#be123c] hover:[text-shadow:0_0_8px_rgba(225,29,72,0.7),0_0_18px_rgba(220,38,38,0.55)]'
               : 'text-muted-foreground/15 hover:text-[#f3e8ff] hover:[text-shadow:0_0_6px_#c084fc,0_0_14px_#a855f7,0_0_26px_#9333ea,0_0_40px_#7e22ce]'
           }`}
         >

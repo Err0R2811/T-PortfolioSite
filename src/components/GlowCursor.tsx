@@ -497,11 +497,11 @@ function setupCanvas2DFallback(
     }
 
     const isLight = s.theme === 'light';
-    const c1 = parseHexRgb(s.color, isLight ? [124, 58, 237] : [168, 85, 247]);
+    const c1 = parseHexRgb(s.color, isLight ? [225, 29, 72] : [168, 85, 247]);
     const c2 = s.secondaryColor
-      ? parseHexRgb(s.secondaryColor, isLight ? [91, 33, 182] : [109, 40, 217])
+      ? parseHexRgb(s.secondaryColor, isLight ? [153, 27, 27] : [109, 40, 217])
       : isLight
-        ? [91, 33, 182]
+        ? [153, 27, 27]
         : [109, 40, 217];
 
     ctx.clearRect(0, 0, width, height);
@@ -549,7 +549,7 @@ function setupCanvas2DFallback(
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = isLight ? `rgba(124,58,237,${hot})` : `rgba(245,232,255,${hot})`;
+        ctx.strokeStyle = isLight ? `rgba(225,29,72,${hot})` : `rgba(245,232,255,${hot})`;
         ctx.lineWidth = Math.max(1.2, b.width * t);
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -583,7 +583,7 @@ function setupCanvas2DFallback(
       const t = 1 - p.age / p.life;
       const rad = p.size * (0.45 + 0.55 * (1 - t));
       const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
-      grad.addColorStop(0, isLight ? `rgba(109,40,217,${t * 0.45})` : `rgba(245,232,255,${t * 0.72})`);
+      grad.addColorStop(0, isLight ? `rgba(153,27,27,${t * 0.45})` : `rgba(245,232,255,${t * 0.72})`);
       grad.addColorStop(0.35, `rgba(${c1[0]},${c1[1]},${c1[2]},${t * (isLight ? 0.25 : 0.5)})`);
       grad.addColorStop(1, `rgba(${c2[0]},${c2[1]},${c2[2]},0)`);
       ctx.fillStyle = grad;

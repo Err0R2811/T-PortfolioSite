@@ -51,8 +51,8 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
           order="left"
           align="left"
           tileStyle="board"
-          tileColor={isLight ? '#f1eef9' : '#120d1f'}
-          textColor={isLight ? '#1e1535' : '#e9d5ff'}
+          tileColor={isLight ? '#f8eff0' : '#120d1f'}
+          textColor={isLight ? '#2a1216' : '#e9d5ff'}
           glare={isLight ? 0.16 : 0.28}
           depth={0.65}
           tileRadius={5}
@@ -75,7 +75,7 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
       <AnimatedGradientText
         colors={
           isLight
-            ? ['#0284c7', '#7c3aed', '#db2777', '#0284c7']
+            ? ['#991b1b', '#e11d48', '#f97316', '#991b1b']
             : ['#7dd3fc', '#c084fc', '#f472b6', '#7dd3fc']
         }
         animationSpeed={5}

@@ -50,8 +50,8 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        glow: '0 0 40px hsl(270 90% 65% / 0.28)',
-        'glow-sm': '0 8px 28px -8px hsl(270 90% 65% / 0.35)',
+        glow: '0 0 40px hsl(var(--primary) / 0.28)',
+        'glow-sm': '0 8px 28px -8px hsl(var(--primary) / 0.35)',
         soft: '0 24px 60px -16px rgba(4, 2, 10, 0.78)',
         refract: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.08)',
       },

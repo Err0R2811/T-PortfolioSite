@@ -69,7 +69,7 @@ export const ComfortSettings: React.FC = () => {
                 <label htmlFor="pref-theme" className="cursor-pointer">
                   <div className="text-sm font-medium">Light mode</div>
                   <div className="text-xs text-muted-foreground mt-0.5">
-                    Switch between obsidian dark and porcelain light.
+                    Switch between violet dark and crimson light.
                   </div>
                 </label>
                 <Toggle

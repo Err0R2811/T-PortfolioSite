@@ -67,9 +67,9 @@ export const BorderGlowCard: React.FC<BorderGlowCardProps> = ({
           '--glow-padding': `${glowRadius}px`,
           '--cone-spread': coneSpread,
           '--fill-opacity': fillOpacity,
-          '--glow-color': 'hsl(270deg 95% 75% / 75%)',
-          '--glow-color-30': 'hsl(270deg 95% 75% / 26%)',
-          '--glow-color-10': 'hsl(270deg 95% 75% / 12%)',
+          '--glow-color': 'hsl(var(--primary-glow) / 75%)',
+          '--glow-color-30': 'hsl(var(--primary-glow) / 28%)',
+          '--glow-color-10': 'hsl(var(--primary-glow) / 14%)',
           ...gradientStyles,
         } as React.CSSProperties
       }
