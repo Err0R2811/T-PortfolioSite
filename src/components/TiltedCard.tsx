@@ -26,9 +26,11 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
   const rotateX = useSpring(0, springConfig);
   const rotateY = useSpring(0, springConfig);
   const scale = useSpring(1, springConfig);
+  const liftY = useSpring(0, { damping: 24, stiffness: 180, mass: 1 });
   const opacity = useSpring(0, springConfig);
   const rotateFigcaption = useSpring(0, { stiffness: 350, damping: 30, mass: 1 });
   const [lastY, setLastY] = useState(0);
+  const [hovered, setHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (reducedMotion || !ref.current) return;
@@ -44,14 +46,18 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
   };
 
   const handleMouseEnter = () => {
+    setHovered(true);
     if (reducedMotion) return;
     scale.set(scaleOnHover);
+    liftY.set(-14);
     opacity.set(1);
   };
 
   const handleMouseLeave = () => {
+    setHovered(false);
     opacity.set(0);
     scale.set(1);
+    liftY.set(0);
     rotateX.set(0);
     rotateY.set(0);
     rotateFigcaption.set(0);
@@ -60,14 +66,22 @@ export const TiltedCard: React.FC<TiltedCardProps> = ({
   return (
     <figure
       ref={ref}
-      className={`tilted-card-figure ${className}`}
+      className={`tilted-card-figure ${hovered ? 'z-20' : 'z-10'} ${className}`}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       <motion.div
-        className="tilted-card-inner w-full h-full"
-        style={{ rotateX, rotateY, scale }}
+        className="tilted-card-inner w-full h-full rounded-[calc(1.125rem-6px)] transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style={{
+          rotateX,
+          rotateY,
+          scale,
+          y: liftY,
+          boxShadow: hovered
+            ? '0 28px 60px -12px rgba(0, 0, 0, 0.55), 0 0 36px -6px hsl(var(--primary) / 0.38)'
+            : '0 6px 18px -8px rgba(0, 0, 0, 0.25)',
+        }}
       >
         <motion.img
           src={imageSrc}
