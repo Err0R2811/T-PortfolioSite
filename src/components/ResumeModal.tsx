@@ -114,7 +114,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
             </div>
 
             <div className="p-6 md:p-8 space-y-6 text-sm">
-              <div className="text-center border-b border-border pb-5">
+              <div className="flex flex-col items-center text-center border-b border-border pb-5">
+                <img
+                  src="/images/profile.jpg"
+                  alt={PROFILE.name}
+                  className="w-20 h-20 rounded-xl object-cover object-[center_18%] border border-primary/30 shadow-glow-sm mb-3"
+                />
                 <h3 className="text-2xl font-semibold tracking-tight">{PROFILE.name}</h3>
                 <p className="text-muted-foreground mt-1">{PROFILE.location}</p>
                 <p className="font-mono text-xs text-muted-foreground mt-2">

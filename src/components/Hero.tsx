@@ -90,8 +90,8 @@ export const Hero: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) =
           className="bezel-shell"
         >
           <TiltedCard
-            imageSrc="/images/profile-card.svg"
-            altText="Pratvi Patel monogram emblem, Web & Full-Stack Developer based in Bharuch, India"
+            imageSrc="/images/profile.jpg"
+            altText="Pratvi Patel, Web & Full-Stack Developer based in Bharuch, India"
             scaleOnHover={1.04}
             rotateAmplitude={11}
             className="w-48 h-48 md:w-60 md:h-60"

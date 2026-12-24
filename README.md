@@ -72,7 +72,7 @@ The production bundle is generated in the `dist/` folder.
 ├── public/
 │   ├── images/
 │   │   ├── pp-monogram.svg        # Favicon
-│   │   └── profile-card.svg       # Hero 3D tilted card artwork
+│   │   └── profile.jpg            # Hero 3D tilted portrait photo
 │   └── projects/
 │       ├── safarnama.svg          # Project preview mockups
 │       ├── traveloop.svg

@@ -356,15 +356,16 @@ p {
   top: 0;
   left: 0;
   object-fit: cover;
+  object-position: center 18%;
   border-radius: calc(1.125rem - 6px);
   will-change: transform;
   transform: translateZ(0);
-  filter: saturate(0.75) brightness(0.95);
+  filter: grayscale(100%) contrast(1.04);
   transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tilted-card-figure:hover .tilted-card-img {
-  filter: saturate(1.08) brightness(1.04);
+  filter: grayscale(0%) contrast(1.02);
 }
 
 .tilted-card-overlay {
