@@ -36,7 +36,7 @@ const PortfolioShell: React.FC = () => {
           aria-hidden="true"
         >
           {isLight ? (
-            <LightThreeBackground reducedMotion={reducedMotion} />
+            <LightThreeBackground />
           ) : (
             <Particles
               particleColors={['#7dd3fc', '#c084fc', '#f472b6']}

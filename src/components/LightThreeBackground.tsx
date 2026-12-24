@@ -185,9 +185,9 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
         const bx = base[i * 3];
         const by = base[i * 3 + 1];
         const z =
-          Math.sin(bx * 0.26 + t * 0.72) * amp +
-          Math.cos(by * 0.31 + t * 0.58) * (amp * 0.78) +
-          Math.sin((bx + by) * 0.18 + t * 0.4) * (amp * 0.45);
+          Math.sin(bx * 0.28 + t * 1.1) * amp +
+          Math.cos(by * 0.33 + t * 0.88) * (amp * 0.82) +
+          Math.sin((bx + by) * 0.2 + t * 0.62) * (amp * 0.48);
         pos.setZ(i, z);
       }
       pos.needsUpdate = true;
@@ -196,9 +196,9 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     const updateNodes = (t: number) => {
       for (let i = 0; i < NODE_COUNT; i++) {
         const ph = nodePhases[i];
-        nodePositions[i * 3] = nodeOrigins[i * 3] + Math.sin(t * 0.34 + ph) * 0.55;
-        nodePositions[i * 3 + 1] = nodeOrigins[i * 3 + 1] + Math.cos(t * 0.29 + ph * 1.3) * 0.45;
-        nodePositions[i * 3 + 2] = nodeOrigins[i * 3 + 2] + Math.sin(t * 0.22 + ph * 0.8) * 0.4;
+        nodePositions[i * 3] = nodeOrigins[i * 3] + Math.sin(t * 0.52 + ph) * 0.78;
+        nodePositions[i * 3 + 1] = nodeOrigins[i * 3 + 1] + Math.cos(t * 0.44 + ph * 1.3) * 0.62;
+        nodePositions[i * 3 + 2] = nodeOrigins[i * 3 + 2] + Math.sin(t * 0.34 + ph * 0.8) * 0.55;
       }
       nodeAttr.needsUpdate = true;
 
@@ -233,19 +233,19 @@ export const LightThreeBackground: React.FC<LightThreeBackgroundProps> = ({
     const start = performance.now();
 
     const drawFrame = (t: number) => {
-      updateWave(wavePos, waveBase, t, 0.72);
-      updateWave(dotPos, dotBase, t * 0.94 + 0.4, 0.78);
+      updateWave(wavePos, waveBase, t, 0.86);
+      updateWave(dotPos, dotBase, t * 0.96 + 0.4, 0.92);
       updateNodes(t);
 
-      ringA.rotation.y = -0.4 + t * 0.08;
-      ringA.rotation.z = 0.2 + Math.sin(t * 0.25) * 0.14;
-      ringB.rotation.x = -0.5 + t * 0.07;
-      ringB.rotation.y = 0.7 + Math.cos(t * 0.22) * 0.18;
+      ringA.rotation.y = -0.4 + t * 0.16;
+      ringA.rotation.z = 0.2 + Math.sin(t * 0.42) * 0.22;
+      ringB.rotation.x = -0.5 + t * 0.14;
+      ringB.rotation.y = 0.7 + Math.cos(t * 0.38) * 0.24;
 
-      mouse.x += (mouse.tx - mouse.x) * 0.04;
-      mouse.y += (mouse.ty - mouse.y) * 0.04;
-      camera.position.x = mouse.x * 1.15;
-      camera.position.y = 1.6 - mouse.y * 0.55;
+      mouse.x += (mouse.tx - mouse.x) * 0.05;
+      mouse.y += (mouse.ty - mouse.y) * 0.05;
+      camera.position.x = mouse.x * 1.35 + Math.sin(t * 0.22) * 0.45;
+      camera.position.y = 1.6 - mouse.y * 0.65 + Math.cos(t * 0.18) * 0.2;
       camera.lookAt(0, -0.35, 0);
 
       renderer.render(scene, camera);
