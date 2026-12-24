@@ -471,12 +471,12 @@ p {
   border-radius: calc(1.125rem - 6px);
   will-change: transform;
   transform: translateZ(0);
-  filter: grayscale(100%) contrast(1.04);
-  transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: none;
+  transition: filter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tilted-card-figure:hover .tilted-card-img {
-  filter: grayscale(0%) contrast(1.02);
+  filter: contrast(1.03) brightness(1.03);
 }
 
 .tilted-card-overlay {
